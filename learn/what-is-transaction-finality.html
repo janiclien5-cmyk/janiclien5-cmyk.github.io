@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Transaction Finality? Confirmations Explained for Beginners</title>
+<meta name="description" content="Why a crypto transfer can show as sent but not final: confirmations, finality, why exchanges wait before crediting deposits, and why fast does not mean final.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="What Is Transaction Finality? Confirmations Explained for Beginners">
+<meta property="og:description" content="Sent is not the same as final: confirmations, finality, and why exchanges wait. Educational only.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://janiclien5-cmyk.github.io/learn/what-is-transaction-finality.html">
+<meta property="og:site_name" content="mr_successfull beginner guides">
+<meta property="og:image" content="https://janiclien5-cmyk.github.io/learn/og-what-is-transaction-finality.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://janiclien5-cmyk.github.io/learn/what-is-transaction-finality.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#191410">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a confirmation in crypto?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each new block added on top of the block containing your transaction counts as one confirmation. The more confirmations, the harder it is to reverse or replace the transaction."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is my exchange deposit still pending?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Exchanges wait for a set number of confirmations on each network before crediting a deposit. Check the transaction on a block explorer with its transaction ID, and don't send it again."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json" data-breadcrumb="1">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://janiclien5-cmyk.github.io/learn/"}, {"@type": "ListItem", "position": 2, "name": "What is transaction finality? (confirmations explained)", "item": "https://janiclien5-cmyk.github.io/learn/what-is-transaction-finality.html"}]}</script>
+<script type="application/ld+json" data-orgmeta="1">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://janiclien5-cmyk.github.io/learn/what-is-transaction-finality.html", "name": "What Is Transaction Finality? Confirmations Explained for Beginners", "isPartOf": {"@type": "Organization", "name": "mr_successfull", "logo": "https://janiclien5-cmyk.github.io/learn/og-index.png"}, "publisher": {"@type": "Organization", "name": "mr_successfull", "logo": "https://janiclien5-cmyk.github.io/learn/og-index.png"}, "author": {"@type": "Organization", "name": "mr_successfull", "logo": "https://janiclien5-cmyk.github.io/learn/og-index.png"}, "datePublished": "2026-12-14", "dateModified": "2026-12-14"}</script>
+</head>
+<body class="crypto has-rail">
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="tb-brand" href="./">@mr_successfull<span>Free beginner guides</span></a>
+    <a class="tb-all" href="./#guides">All guides</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="./">Guides</a><span aria-hidden="true"> &rsaquo; </span><a href="./#crypto-basics">Crypto basics &amp; concepts</a></nav>
+  <h1>What is transaction finality? (confirmations explained)</h1>
+  <p class="byline">By @mr_successfull &middot; Updated December 2026 &middot; 2 min read</p>
+  <p class="lede">A fast network isn't always a final one. Here's what "confirmed" and "final" really mean, and why your deposit can sit at "pending".</p>
+
+  <div class="card">
+    <span class="tag">In one line</span>
+    <h2>Final means it can't realistically be undone</h2>
+    <p>Finality is the point where a transaction is so deeply recorded on the blockchain that reversing
+    or changing it is practically impossible. Before that point, it is "sent" but not settled.</p>
+  </div>
+
+  <h2>Confirmations</h2>
+  <p>Your transaction goes into a block. Every new block added after it is one more
+  <span class="rule">confirmation</span>. On Bitcoin a block comes roughly every 10 minutes, and many
+  services wait for several confirmations before treating a payment as settled. Ethereum works
+  differently: it reaches finality in about 13 minutes under normal conditions.</p>
+
+  <h2>Fast is not the same as final</h2>
+  <p>Some networks show "success" within seconds, but services may still wait longer before they treat
+  it as settled. On <a href="./what-is-layer-2-crypto.html">layer 2 networks</a>, transfers feel instant,
+  but final settlement on the main chain comes later, and withdrawing back through some official bridges
+  can take days.</p>
+
+  <h2>Why exchanges make you wait</h2>
+  <p>Before crediting a deposit, an exchange waits for the number of confirmations it considers safe
+  for that network. That protects against rare cases where recent blocks get replaced (a "reorg") or
+  someone tries to spend the same coins twice.</p>
+
+  <h2>What this means for you</h2>
+  <ul>
+    <li><span class="rule">Pending?</span> Look up the transaction ID on a block explorer. Don't send it
+    again "just in case".</li>
+    <li><span class="rule">Once final, it's permanent.</span> A wrong address or network can't be
+    reversed by anyone — which is why the <a href="./how-to-send-crypto-safely.html">test send</a> matters.</li>
+    <li><span class="rule">Don't release goods or crypto on "sent".</span> Scammers use fake "pending"
+    screenshots. Wait until it's confirmed in your own wallet or account.</li>
+  </ul>
+
+  <div class="cta-wrap">
+    <p class="cta-kicker">Ready for a small, careful first step?</p>
+    <a class="cta" href="https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-1gLFn" rel="sponsored nofollow noopener" target="_blank">Create a free MEXC account &rarr;</a>
+    <p class="cta-note"><span class="ad">#ad</span> Affiliate link: we may earn a referral commission if you sign up, at no extra cost to you. Educational only, not financial advice.</p>
+    <p class="cta-note elig"><strong>Not available everywhere:</strong> MEXC's <a href="https://www.mexc.com/terms" rel="nofollow noopener" target="_blank">user agreement</a> lists the US, the UK and Canada among the countries it does not serve (checked Dec 2026). If that's you, use an exchange licensed where you live: <a href="./choose-crypto-exchange.html">how to choose one</a>.</p>
+    <p class="cta-note">Signing up is free and you can look around before adding any money. Only ever use money you can afford to lose.</p>
+  </div>
+
+  <a class="next-card" href="./how-to-send-crypto-safely.html">
+    <span class="next-kicker">Read next</span>
+    <span class="next-title">How to send crypto safely (a beginner's checklist)</span>
+    <span class="next-desc">Check the address, match the network, send a test first - because transfers can't be undone.</span>
+  </a>
+  <p class="save-row"><a class="save-pin" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Fjaniclien5-cmyk.github.io%2Flearn%2Fwhat-is-transaction-finality.html&amp;media=https%3A%2F%2Fjaniclien5-cmyk.github.io%2Flearn%2Fog-what-is-transaction-finality.png&amp;description=What%20Is%20Transaction%20Finality%3F%20Confirmations%20Explained%20for%20Beginners" rel="noopener" target="_blank">Save this guide on Pinterest</a></p>
+
+  <nav class="more">
+    <h2>More beginner guides</h2>
+    <ul>
+      <li><a href="./how-to-send-crypto-safely.html">How to send crypto safely (a beginner's checklist) &rarr;</a></li>
+      <li><a href="./what-is-a-blockchain-explained.html">What is a blockchain? (explained simply) &rarr;</a></li>
+      <li><a href="./what-is-layer-2-crypto.html">What is a layer 2 in crypto? (explained simply) &rarr;</a></li>
+      <li><a href="./what-is-a-51-percent-attack.html">What is a 51% attack? (crypto security, simply) &rarr;</a></li>
+      <li><a href="./">All beginner guides →</a></li>
+    </ul>
+  </nav>
+
+  <div class="disclosure">
+    <p><strong>Disclosure &amp; disclaimer.</strong> Written by @mr_successfull, who shares plain-English
+    crypto and money basics for beginners (<a href="./about.html">who we are and how we earn</a>).
+    Educational only: <strong>not financial, investment, legal, or tax advice</strong>. Crypto is volatile
+    and you can lose money. Nothing here recommends buying any asset or promises any outcome.</p>
+    <p><strong>Affiliate link (#ad).</strong> The MEXC links on this page are affiliate links: if you sign
+    up through them, the account behind @mr_successfull may earn a referral commission, at no extra cost
+    to you. We don't accept paid placements. MEXC's user agreement lists the US, the UK and Canada among
+    the countries it does not serve, and crypto services are restricted in other places too: confirm
+    what's allowed where you live. Do your own research.</p>
+  </div>
+  <footer>
+    <p>&copy; <span id="yr">2026</span> @mr_successfull &middot; Educational content, not advice</p>
+    <p><a href="./">All guides</a> &middot; <a href="./about.html">About &amp; how we earn</a> &middot; <a href="https://www.pinterest.com/mr_successfull/" rel="noopener" target="_blank">Follow on Pinterest</a></p>
+  </footer>
+</main>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<aside class="mexc-rail rail-wait" aria-label="Sponsored link">
+  <p class="rail-kicker">Ready to start?</p>
+  <a class="rail-cta" href="https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-1gLFn" rel="sponsored nofollow noopener" target="_blank">Create a free MEXC account &rarr;</a>
+  <p class="rail-note"><span class="ad">#ad</span> Affiliate link &middot; not advice &middot; not for US/UK/Canada</p>
+</aside>
+<script>(function(){var r=document.querySelector('.mexc-rail');if(!r)return;var c=document.querySelector('.cta-wrap'),inv=false;function u(){var d=document.documentElement,m=d.scrollHeight-innerHeight,p=m>0?scrollY/m:1;r.classList.toggle('rail-wait',p<.3||inv)}if(c&&'IntersectionObserver' in window)new IntersectionObserver(function(e){inv=e[0].isIntersecting;u()}).observe(c);addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();</script>
+</body>
+</html>

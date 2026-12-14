@@ -1,10 +1,10 @@
-/* Shared styles for the @mr_successfull beginner crypto/money resource pages.
-   Dark, minimalist, mobile-first (the audience is ~75% mobile). */
+/* Shared styles for the @mr_successfull beginner crypto/money guides.
+   Dark, minimalist, mobile-first (most readers arrive from Pinterest on a phone).
+   2026-12: pin palette carried over (charcoal strap + copper rule + cream ink), bigger tap
+   targets, top bar with "All guides", compact sticky bar that waits for the reader. */
 :root{
-  /* Warm-honey palette — matches the @mr_successfull pins so the funnel (pin -> page -> MEXC)
-     reads as one cohesive brand. Accent is honey, not the old brassy gold. */
-  --bg:#15120e; --panel:#1f1911; --ink:#eae3d6; --dim:#b6ada0;
-  --gold:#e0a868; --line:#2c2620; --good:#8fb98a; --warn:#d98c6a;
+  --bg:#15120e; --panel:#1f1911; --strap:#191410; --ink:#eae3d6; --dim:#b6ada0;
+  --gold:#e0a868; --copper:#c2603f; --line:#2c2620; --good:#8fb98a; --warn:#d98c6a;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
@@ -13,89 +13,173 @@ body{
   font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
-.wrap{max-width:680px; margin:0 auto; padding:28px 20px 64px}
+.wrap{max-width:680px; margin:0 auto; padding:18px 20px 64px}
+
+/* --- top bar: mirrors the pin footer strap (dark strap, copper rule) --- */
+.topbar{background:var(--strap); border-bottom:3px solid var(--copper)}
+.topbar-in{max-width:680px; margin:0 auto; padding:6px 20px; display:flex; align-items:center;
+  justify-content:space-between; gap:12px}
+.tb-brand{color:var(--ink); text-decoration:none; font-weight:800; font-size:15px; letter-spacing:.08em;
+  text-transform:uppercase; line-height:1.25; padding:6px 0}
+.tb-brand span{display:block; font-weight:600; font-size:13px; letter-spacing:.02em; text-transform:none; color:var(--dim)}
+.tb-all{display:inline-flex; align-items:center; min-height:44px; padding:10px 14px; border:1.5px solid var(--gold);
+  border-radius:10px; color:var(--gold); text-decoration:none; font-weight:700; font-size:15px; white-space:nowrap}
+.tb-all:hover,.tb-all:focus-visible{background:var(--gold); color:#1a1205}
+
+.crumb{font-size:14px; color:var(--dim); margin:4px 0 4px}
+.crumb a{color:var(--dim); text-decoration:none; display:inline-block; padding:8px 0}
+.crumb a:hover{color:var(--gold); text-decoration:underline}
 .brand{font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin:0 0 6px}
 .brand a{color:var(--dim); text-decoration:none}
-h1{font-size:30px; line-height:1.2; margin:.1em 0 .35em; letter-spacing:-.01em}
-h2{font-size:21px; margin:2em 0 .5em; letter-spacing:-.01em}
-.lede{font-size:18px; color:var(--dim); margin:0 0 1.6em}
+
+h1{font-size:clamp(26px,7vw,32px); font-weight:800; line-height:1.18; margin:.15em 0 .3em; letter-spacing:-.015em}
+h1::after{content:""; display:block; width:56px; height:3px; background:var(--copper); margin-top:12px; border-radius:2px}
+h2{font-size:21px; line-height:1.3; margin:2em 0 .5em; letter-spacing:-.01em}
+.byline{font-size:13.5px; color:var(--dim); margin:0 0 1em}
+.lede{font-size:18px; color:var(--dim); margin:0 0 1.5em}
 p{margin:.7em 0}
-ul{margin:.6em 0 1em; padding-left:1.15em}
+ul,ol{margin:.6em 0 1em; padding-left:1.25em}
 li{margin:.4em 0}
 .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; margin:14px 0}
 .card h2{margin-top:.1em}
-.tag{display:inline-block; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
-     color:var(--gold); border:1px solid var(--line); border-radius:999px; padding:3px 11px; margin-bottom:8px}
-.cta-wrap{margin:26px 0 8px; text-align:center}
+.card > :last-child{margin-bottom:0}
+.card::after{content:""; display:block; clear:both}
+.tag{display:inline-block; font-size:13px; letter-spacing:.1em; text-transform:uppercase;
+     color:var(--gold); border:1px solid rgba(194,96,63,.6); border-radius:999px; padding:3px 11px; margin-bottom:8px}
+/* numbered listicle cards: the number is the scanning cue, so make it the biggest thing on the card */
+.card .tag.num{float:left; font-size:34px; font-weight:800; line-height:1; color:var(--copper); border:0; padding:0;
+  margin:0 14px 0 0; letter-spacing:0; min-width:.8em}
+.card .tag.num + h2{margin-top:.15em}
+
+.rule{font-weight:600; color:var(--ink)}
+.warn{color:var(--warn)}
+a{color:var(--gold)}
+
+/* --- in-article CTA (crypto guides only) --- */
+.cta-wrap{margin:30px 0 8px; text-align:center; background:var(--panel); border:1px solid var(--line);
+  border-radius:14px; padding:18px 16px 14px}
+.cta-kicker{margin:0 0 12px; font-weight:700; font-size:17px}
 .cta{
   display:inline-block; width:100%; max-width:420px; padding:16px 22px;
   background:var(--gold); color:#1a1205; font-weight:700; font-size:18px;
   text-decoration:none; border-radius:12px; letter-spacing:.01em;
 }
 .cta:active{transform:translateY(1px)}
-.cta-note{font-size:13px; color:var(--dim); margin:10px auto 0; max-width:420px}
-.rule{font-weight:600; color:var(--ink)}
-.warn{color:var(--warn)}
-.more{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:6px 18px; margin:30px 0 0}
-.more h2{font-size:16px; letter-spacing:.04em; text-transform:uppercase; color:var(--dim)}
+.cta-note{font-size:13.5px; line-height:1.5; color:var(--dim); margin:10px auto 0; max-width:460px}
+.cta-note a{color:var(--dim)}
+.elig{color:var(--ink)}
+.ad{display:inline-block; font-weight:700; color:var(--ink); border:1px solid var(--dim); border-radius:4px;
+  padding:0 5px; font-size:12px; line-height:1.5; margin-right:3px; letter-spacing:.02em}
+
+/* --- read next / save --- */
+.next-card{display:block; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--copper);
+  border-radius:14px; padding:16px 18px; margin:26px 0 0; text-decoration:none; color:var(--ink)}
+.next-card:hover .next-title{text-decoration:underline}
+.next-kicker{display:block; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim)}
+.next-title{display:block; font-size:19px; font-weight:700; color:var(--gold); margin:4px 0 4px; line-height:1.3}
+.next-desc{display:block; font-size:15px; color:var(--dim); line-height:1.5}
+.save-row{margin:14px 0 0; text-align:center}
+.save-pin{display:inline-flex; align-items:center; min-height:44px; padding:8px 16px; border:1px solid var(--line);
+  border-radius:999px; color:var(--ink); text-decoration:none; font-size:15px; font-weight:600}
+.save-pin::before{content:""; width:10px; height:10px; border-radius:50%; background:var(--copper); margin-right:9px}
+
+.more{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:6px 18px; margin:26px 0 0}
+.more h2{font-size:15px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim)}
 .more ul{list-style:none; padding:0; margin:.4em 0 1em}
-.more li{margin:.55em 0}
-.more a{color:var(--gold); text-decoration:none; font-weight:600}
-.disclosure{font-size:13.5px; color:var(--dim); border-top:1px solid var(--line); margin-top:34px; padding-top:18px}
+.more li{margin:0}
+.more a{display:block; padding:9px 0; color:var(--gold); text-decoration:none; font-weight:600}
+
+.disclosure{font-size:14.5px; color:var(--dim); border-top:1px solid var(--line); margin-top:34px; padding-top:14px}
 .disclosure strong{color:var(--ink)}
-a{color:var(--gold)}
-footer{font-size:12.5px; color:var(--dim); margin-top:22px; text-align:center}
-footer a{color:var(--dim)}
+.disclosure a{color:var(--dim)}
+footer{font-size:13.5px; color:var(--dim); margin-top:18px; text-align:center}
+footer p{margin:.35em 0}
+footer a{color:var(--dim); display:inline-block; padding:6px 2px}
 
-/* --- Persistent MEXC rail -------------------------------------------------
-   The signup CTA used to appear once, near the bottom of the article. A reader
-   who bounces halfway never sees it. This keeps one always-visible entry point
-   without interrupting the text.
-   Two shapes, because a 250px right rail cannot coexist with the 680px column
-   on a phone - and this audience is ~75% mobile, so the bar is the important
-   half, not the rail. Disclosure travels WITH the link in both shapes: the
-   affiliate relationship has to be visible wherever the link is. */
-.mexc-rail{
-  position:fixed; z-index:50;
-  background:var(--panel); border:1px solid var(--line);
+/* --- tables / checklists in guides --- */
+.table-wrap{overflow-x:auto; margin:12px 0; border:1px solid var(--line); border-radius:12px}
+table.cmp{border-collapse:collapse; width:100%; min-width:520px; font-size:15px; line-height:1.45}
+.cmp th,.cmp td{padding:10px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+.cmp th{background:var(--panel); color:var(--dim); font-size:13px; letter-spacing:.06em; text-transform:uppercase}
+.cmp td:first-child{font-weight:700}
+.cmp tr:last-child td{border-bottom:0}
+@media (max-width:560px){
+  table.cmp{min-width:0}
+  .cmp thead{display:none}
+  .cmp tr{display:block; padding:10px 14px; border-bottom:1px solid var(--line)}
+  .cmp tr:last-child{border-bottom:0}
+  .cmp td{display:block; padding:3px 0; border:0}
+  .cmp td:first-child{color:var(--ink); padding-bottom:4px}
+  .cmp td[data-label]::before{content:attr(data-label) ": "; color:var(--dim); font-weight:700}
 }
-.mexc-rail .rail-kicker{
-  font-size:12px; letter-spacing:.12em; text-transform:uppercase;
-  color:var(--dim); margin:0 0 8px;
-}
-.mexc-rail .rail-cta{
-  display:block; background:var(--gold); color:#1a1205; font-weight:700;
-  text-decoration:none; border-radius:10px; padding:13px 16px; font-size:16px;
-  line-height:1.3;
-}
+ul.checklist{list-style:none; padding:0}
+ul.checklist li{position:relative; padding-left:32px; margin:.6em 0}
+ul.checklist li::before{content:""; position:absolute; left:0; top:.2em; width:18px; height:18px;
+  border:2px solid var(--gold); border-radius:4px}
+
+/* --- hub --- */
+.btn-row{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 10px}
+.btn{flex:1 1 220px; display:flex; align-items:center; justify-content:center; min-height:50px; padding:12px 16px;
+  border:1.5px solid var(--gold); border-radius:12px; color:var(--gold); font-weight:700; text-decoration:none; text-align:center}
+.btn:hover{background:var(--gold); color:#1a1205}
+h2.sec{font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin:1.8em 0 .6em}
+.picks{display:grid; grid-template-columns:1fr; gap:10px}
+@media (min-width:560px){.picks{grid-template-columns:1fr 1fr}}
+.pick{display:block; min-height:56px; background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  padding:12px 14px; text-decoration:none}
+.pick:hover{border-color:var(--copper)}
+.pick b{display:block; color:var(--gold); font-size:17px; line-height:1.3}
+.pick span{display:block; color:var(--dim); font-size:14.5px; line-height:1.45; margin-top:2px}
+.jump{display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:6px 0 12px}
+.jump li{margin:0}
+.jump a{display:inline-flex; align-items:center; min-height:40px; padding:8px 13px; border:1px solid var(--line);
+  border-radius:999px; background:var(--panel); color:var(--ink); text-decoration:none; font-size:14.5px}
+details.group{background:var(--panel); border:1px solid var(--line); border-radius:14px; margin:10px 0; scroll-margin-top:12px}
+details.group > summary{cursor:pointer; list-style:none; display:flex; align-items:center; min-height:54px;
+  padding:12px 18px; font-weight:700; font-size:17.5px}
+details.group > summary::-webkit-details-marker{display:none}
+details.group > summary::after{content:"+"; margin-left:auto; padding-left:12px; color:var(--gold); font-size:24px; font-weight:400; line-height:1}
+details.group[open] > summary::after{content:"\2212"}
+details.group .count{color:var(--dim); font-weight:600; font-size:14px; margin-left:8px}
+details.group ul{list-style:none; margin:0; padding:0 18px 8px}
+details.group li{margin:0; border-top:1px solid var(--line)}
+details.group li a{display:block; padding:11px 0; color:var(--gold); text-decoration:none; font-weight:600}
+
+/* --- sticky MEXC rail (crypto guides + hub only; never on money pages) -------
+   >= 1100px: a side card next to the column (the column shifts left to make room).
+   <  1100px: a compact bottom bar that stays hidden (.rail-wait) until the reader has scrolled
+   30 % of the page and hides again while the in-article CTA is on screen. Without JS it never
+   appears on small screens; the in-article CTA is still there. Disclosure travels with the link. */
+.mexc-rail{position:fixed; z-index:50; background:var(--panel); border:1px solid var(--line)}
+.mexc-rail .rail-kicker{font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); margin:0 0 8px}
+.mexc-rail .rail-cta{display:block; background:var(--gold); color:#1a1205; font-weight:700; text-decoration:none;
+  border-radius:10px; padding:13px 16px; font-size:16px; line-height:1.3}
 .mexc-rail .rail-cta:active{transform:translateY(1px)}
-.mexc-rail .rail-note{font-size:12px; color:var(--dim); margin:9px 0 0; line-height:1.45}
+.mexc-rail .rail-note{font-size:13px; color:var(--dim); margin:9px 0 0; line-height:1.45}
 
-@media (min-width:1180px){
-  .mexc-rail{
-    top:50%; right:28px; transform:translateY(-50%);
-    width:248px; border-radius:16px; padding:18px 16px; text-align:center;
-  }
+@media (min-width:1100px){
+  .mexc-rail{top:50%; right:24px; transform:translateY(-50%); width:240px; border-radius:16px; padding:18px 16px; text-align:center}
+  body.has-rail .wrap, body.has-rail .topbar-in{margin-left:max(24px, calc(50% - 490px))}
 }
-@media (max-width:1179px){
-  .mexc-rail{
-    left:0; right:0; bottom:0;
-    border-width:1px 0 0; border-radius:0;
-    padding:10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
-    display:flex; align-items:center; gap:14px;
-  }
+@media (max-width:1099px){
+  .mexc-rail{left:0; right:0; bottom:0; border-width:1px 0 0; border-radius:0;
+    padding:8px 14px calc(8px + env(safe-area-inset-bottom, 0px)); display:flex; align-items:center; gap:12px}
+  .mexc-rail.rail-wait{transform:translateY(110%); visibility:hidden}
   .mexc-rail .rail-kicker{display:none}
-  .mexc-rail .rail-cta{flex:1 1 auto; padding:12px 14px; font-size:15px; text-align:center}
-  .mexc-rail .rail-note{flex:0 1 210px; margin:0; font-size:11px}
-  /* Keep the footer disclosure clear of the bar instead of hidden behind it. */
-  .wrap{padding-bottom:132px}
+  .mexc-rail .rail-cta{flex:1 1 auto; display:flex; align-items:center; justify-content:center; min-height:44px;
+    padding:10px 14px; font-size:15.5px; text-align:center}
+  .mexc-rail .rail-note{flex:0 1 240px; margin:0}
+  body.has-rail .wrap{padding-bottom:110px}
 }
 @media (max-width:520px){
-  .mexc-rail{flex-direction:column; gap:6px; padding:9px 12px calc(9px + env(safe-area-inset-bottom, 0px))}
-  .mexc-rail .rail-cta{width:100%}
+  .wrap{padding:14px 18px 56px}
+  .topbar-in{padding:4px 18px}
+  .lede{font-size:17px}
+  .mexc-rail{flex-direction:column; align-items:stretch; gap:4px}
   .mexc-rail .rail-note{flex:none; text-align:center}
-  .wrap{padding-bottom:156px}
+  body.has-rail .wrap{padding-bottom:120px}
 }
 @media (prefers-reduced-motion:no-preference){
   .mexc-rail .rail-cta{transition:transform .12s ease}
+  .mexc-rail{transition:transform .22s ease, visibility .22s}
 }
